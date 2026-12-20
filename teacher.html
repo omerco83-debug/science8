@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>לוח בקרה למורים</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/teacher.css">
+</head>
+<body class="teacher">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<section class="t-login" id="tLogin" hidden>
+  <form class="card t-login-card" id="tLoginForm" novalidate>
+    <span class="brand-mark"><svg class="i"><use href="#i-flask"/></svg></span>
+    <h1>לוח בקרה למורים</h1>
+    <p class="sub" id="tSiteName"></p>
+    <div class="field"><label for="tToken">סיסמת המורים</label><input class="input" type="password" id="tToken" autocomplete="current-password" dir="ltr"></div>
+    <p class="t-err" id="tErr" role="alert"></p>
+    <button type="submit" class="btn btn-primary btn-block" id="tLoginBtn">כניסה</button>
+    <p class="t-test" id="tTest" hidden>מצב בדיקה: אין עדיין שרת, והנתונים נשמרים רק בדפדפן הזה. הסיסמה בבדיקה: test</p>
+  </form>
+</section>
+
+<div id="tApp" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"><svg class="i"><use href="#i-flask"/></svg></span><span>לוח בקרה למורים</span></div>
+    <span class="t-mode tag tag-warn" id="tMode" hidden>מצב בדיקה (בלי שרת)</span>
+    <span class="spacer"></span>
+    <span class="t-status" id="tStatus" role="status"></span>
+    <button type="button" class="btn btn-secondary btn-sm" id="tRefresh"><svg class="i"><use href="#i-reset"/></svg>רענון</button>
+    <button type="button" class="linklike" id="tLogout">יציאה</button>
+  </header>
+  <nav class="t-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="assign" aria-selected="true">יחידות ומסכים</button>
+    <button type="button" role="tab" data-tab="progress" aria-selected="false">התקדמות וציונים</button>
+    <button type="button" role="tab" data-tab="codes" aria-selected="false">תלמידים וקודים</button>
+    <button type="button" role="tab" data-tab="export" aria-selected="false">ייצוא</button>
+  </nav>
+  <main class="t-main">
+    <section data-panel="assign" id="pAssign"></section>
+    <section data-panel="progress" id="pProgress" hidden></section>
+    <section data-panel="codes" id="pCodes" hidden></section>
+    <section data-panel="export" id="pExport" hidden></section>
+  </main>
+</div>
+
+<div class="cards-print" id="cardsPrint" aria-hidden="true"></div>
+
+<script src="js/api.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

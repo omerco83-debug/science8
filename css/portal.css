@@ -1,0 +1,45 @@
+/* ---------- כניסת תלמיד ---------- */
+.login {
+  min-height: calc(100vh - 60px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
+  gap: var(--s7); align-items: center; max-width: 1080px; margin: 0 auto; padding: var(--s7) var(--s5);
+}
+.login-art { display: grid; gap: var(--s5); }
+.login-art h1 { font-size: 2.5rem; margin: 0; }
+.login-art p { font-size: var(--fs-lg); color: var(--ink-700); max-width: 34ch; }
+.login-art svg.hero { width: 100%; max-width: 440px; height: auto; }
+.login-card h2 { margin-bottom: var(--s1); }
+.login-card .sub { margin-bottom: var(--s5); }
+.login-code { letter-spacing: .4em; font-size: var(--fs-lg); text-align: center; font-variant-numeric: tabular-nums; }
+.login-err:empty { display: none; }
+.login-err { margin-bottom: var(--s4); }
+.login-note { display: flex; gap: var(--s2); margin: var(--s4) 0 0; color: var(--ink-500); font-size: var(--fs-xs); }
+.login-note svg { width: 16px; height: 16px; flex: none; margin-top: 3px; }
+
+/* ---------- רשימת המטלות ---------- */
+.home { max-width: 1080px; margin: 0 auto; padding: var(--s6) var(--s5) var(--s8); }
+.home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); flex-wrap: wrap; }
+.home-head h1 { margin: 0; }
+.home-head p { margin: var(--s1) 0 0; color: var(--ink-700); }
+.units { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--s5); }
+.unit-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: box-shadow var(--t-med), transform var(--t-med); }
+.unit-card:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+.unit-cover { height: 112px; position: relative; display: flex; align-items: flex-end; padding: var(--s4) var(--s5); color: #fff; }
+.unit-cover svg.deco { position: absolute; inset-inline-end: 18px; top: 10px; width: 92px; height: 92px; opacity: .9; }
+.unit-cover .tag { position: absolute; inset-inline-start: 18px; top: 14px; background: rgba(255,255,255,.92); border: 0; }
+.unit-cover h3 { margin: 0; font-size: var(--fs-xl); position: relative; text-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.unit-body { padding: var(--s4) var(--s5) var(--s5); display: flex; flex-direction: column; gap: var(--s3); flex: 1; }
+.unit-body p { margin: 0; color: var(--ink-700); font-size: var(--fs-sm); }
+.unit-meta { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.progress { height: 8px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--ok); border-radius: inherit; transition: width var(--t-med); }
+.progress-row { display: flex; align-items: center; gap: var(--s3); font-size: var(--fs-xs); color: var(--ink-500); }
+.progress-row .progress { flex: 1; }
+.unit-body .btn { margin-top: auto; align-self: flex-start; }
+.empty-home { text-align: center; padding: var(--s8) var(--s5); }
+.empty-home svg { width: 64px; height: 64px; color: var(--ink-300); }
+
+@media (max-width: 860px) {
+  .login { grid-template-columns: 1fr; gap: var(--s5); padding-top: var(--s5); }
+  .login-art svg.hero { display: none; }
+  .login-art h1 { font-size: var(--fs-2xl); }
+}

@@ -1,0 +1,108 @@
+/* ============================================================
+   עיצוב משותף לאתר, ללוח הבקרה וליחידות.
+   אותה מערכת עיצוב כמו ביחידת התרכובות: צבעים, גופן, כפתורים וכרטיסים.
+   ============================================================ */
+:root {
+  --ink-900: #142032; --ink-700: #33445C; --ink-500: #64748B; --ink-300: #A7B3C4;
+  --line: #DCE3EC; --line-strong: #C3CEDB;
+  --surface: #FFFFFF; --surface-2: #F6F8FB; --canvas: #EAEFF5;
+  --primary: #2457A3; --primary-600: #1D4A8C; --primary-050: #E7EEF9;
+  --accent: #D9822B; --accent-050: #FCF1E4;
+  --ok: #2B8A57; --ok-050: #E4F4EA;
+  --bad: #C0442A; --bad-050: #FBE9E4;
+  --hint: #6E54B8; --hint-050: #EFEAFA;
+  --font: 'Rubik', 'Assistant', 'Segoe UI', Arial, sans-serif;
+  --fs-xs: 0.8125rem; --fs-sm: 0.9375rem; --fs-md: 1.0625rem; --fs-lg: 1.25rem; --fs-xl: 1.625rem; --fs-2xl: 2.125rem;
+  --lh: 1.6;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(20, 32, 50, .06), 0 1px 3px rgba(20, 32, 50, .08);
+  --shadow-2: 0 4px 12px rgba(20, 32, 50, .08), 0 2px 4px rgba(20, 32, 50, .06);
+  --shadow-3: 0 12px 32px rgba(20, 32, 50, .14);
+  --focus: 0 0 0 3px rgba(36, 87, 163, .35);
+  --t-fast: 120ms; --t-med: 240ms; --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: var(--font); font-size: var(--fs-md); line-height: var(--lh);
+  color: var(--ink-900); background: var(--canvas); -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0 0 var(--s3); line-height: 1.25; font-weight: 600; }
+h1 { font-size: var(--fs-2xl); } h2 { font-size: var(--fs-xl); } h3 { font-size: var(--fs-lg); }
+p { margin: 0 0 var(--s3); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-sm); }
+[hidden] { display: none !important; }
+svg.i { width: 18px; height: 18px; flex: none; }
+
+/* ---------- כפתורים ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-height: 42px; padding: 0 var(--s4); border: 1px solid transparent; border-radius: var(--r-md);
+  font-weight: 500; font-size: var(--fs-sm); cursor: pointer; text-decoration: none;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast); user-select: none;
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not([disabled]) { background: var(--primary-600); }
+.btn-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--ink-900); }
+.btn-secondary:hover:not([disabled]) { background: var(--surface-2); border-color: var(--ink-300); }
+.btn-ghost { background: transparent; color: var(--primary); }
+.btn-ghost:hover:not([disabled]) { background: var(--primary-050); }
+.btn-sm { min-height: 34px; padding: 0 var(--s3); font-size: var(--fs-xs); }
+.btn-block { width: 100%; }
+.linklike { background: none; border: 0; padding: 0; color: var(--primary); cursor: pointer; font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- כרטיסים, שדות ותגיות ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: var(--s5); }
+.eyebrow { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .02em; color: var(--primary); margin-bottom: var(--s1); }
+.muted { color: var(--ink-500); }
+.sub { color: var(--ink-500); font-size: var(--fs-sm); }
+.field { display: grid; gap: 6px; margin-bottom: var(--s4); }
+.field > label, .field > .lbl-like { font-weight: 500; font-size: var(--fs-sm); }
+.input, textarea.input {
+  width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md);
+  background: var(--surface); transition: border-color var(--t-fast);
+}
+.input:focus { border-color: var(--primary); outline: none; box-shadow: var(--focus); }
+.tag {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-pill);
+  font-size: var(--fs-xs); font-weight: 500; background: var(--surface-2); color: var(--ink-700); border: 1px solid var(--line);
+}
+.tag-ok { background: var(--ok-050); color: var(--ok); border-color: #C5E6D2; }
+.tag-warn { background: var(--accent-050); color: #A35A12; border-color: #F2D7B5; }
+.tag-blue { background: var(--primary-050); color: var(--primary); border-color: #CBDAF1; }
+
+.segmented { display: flex; gap: 6px; flex-wrap: wrap; }
+.segmented button {
+  min-width: 64px; min-height: 42px; padding: 0 var(--s4); border-radius: var(--r-md); cursor: pointer;
+  background: var(--surface); border: 1.5px solid var(--line-strong); font-weight: 500;
+}
+.segmented button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.feedback { display: flex; gap: var(--s2); align-items: flex-start; padding: var(--s3) var(--s4); border-radius: var(--r-md); font-size: var(--fs-sm); }
+.feedback svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.feedback-bad { background: var(--bad-050); color: #8E2F1B; }
+.feedback-ok { background: var(--ok-050); color: #1E6A42; }
+.feedback-info { background: var(--primary-050); color: var(--primary-600); }
+
+.test-banner {
+  background: var(--accent-050); color: #8A4B0E; border-bottom: 1px solid #F2D7B5;
+  font-size: var(--fs-xs); text-align: center; padding: 6px var(--s4);
+}
+
+/* ---------- סרגל עליון ---------- */
+.topbar {
+  display: flex; align-items: center; gap: var(--s4); min-height: 60px; padding: 0 var(--s5);
+  background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5;
+}
+.brand { display: flex; align-items: center; gap: var(--s3); font-weight: 600; font-size: var(--fs-lg); }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--primary); display: grid; place-items: center; color: #fff; }
+.brand-mark svg { width: 22px; height: 22px; }
+.topbar .spacer { flex: 1; }
+.who { display: flex; align-items: center; gap: var(--s2); color: var(--ink-700); font-size: var(--fs-sm); }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--primary-050); color: var(--primary); display: grid; place-items: center; font-weight: 600; }

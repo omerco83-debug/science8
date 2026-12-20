@@ -1,0 +1,6 @@
+{
+  "_הסבר": "appsScriptUrl: כתובת ה-Web app של Apps Script (נגמרת ב-/exec). כשהיא ריקה, האתר ולוח הבקרה עובדים במצב בדיקה והנתונים נשמרים רק בדפדפן הזה. classes: הכיתות שמופיעות בכניסה. siteTitle: שם האתר.",
+  "appsScriptUrl": "https://script.google.com/macros/s/AKfycbw0hyJCanM0ELRj0vVCYUgElbEIilCQdR9IrFFpeE2pdhasRW-QJ4-90BNdgHx3zGHg/exec",
+  "classes": ["ח1", "ח2", "ח3", "ח4"],
+  "siteTitle": "מדעים · כיתה ח׳"
+}
