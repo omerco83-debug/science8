@@ -2,6 +2,14 @@
   "_הסבר": "רשימת היחידות באתר. לכל יחידה: id (אותיות לועזיות קטנות), title, subtitle, minutes, path (התיקייה של היחידה), ו-screens: המסכים, לפי הסדר. always: true = מסך שפתוח תמיד (פתיחה וסיכום). graded: true = מסך עם שאלות שמקבל ציון. יחידה חיצונית (קישור בלבד, בלי מעקב): type: \"external\" ו-url.",
   "units": [
     {
+      "id": "compounds",
+      "title": "תרכובות",
+      "subtitle": "היחידה נפתחת בלשונית חדשה. נכנסים אליה עם אותו קוד אישי.",
+      "color": "#1F7A5C",
+      "type": "external",
+      "url": "https://omerco83-debug.github.io/compounds-grade8/"
+    },
+    {
       "id": "mixtures",
       "title": "תערובות",
       "subtitle": "חומרים טהורים ותערובות, תמיסות ושיטות הפרדה",
